@@ -1,0 +1,53 @@
+{
+  "name": "@qwertyvan/iyzico-mcp",
+  "version": "0.0.1",
+  "description": "MCP server for Iyzico (Turkish payment processor) — payments, refunds, subscriptions, BIN lookup.",
+  "type": "module",
+  "bin": {
+    "iyzico-mcp": "bin/iyzico-mcp.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node bin/iyzico-mcp.js",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "iyzico",
+    "iyzipay",
+    "payments",
+    "turkey",
+    "claude"
+  ],
+  "author": "qwertyvan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qwertyvan/iyzico-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "iyzipay": "^2.0.64",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
