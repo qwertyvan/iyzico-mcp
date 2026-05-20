@@ -2,9 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { IyzicoApiError, type IyzicoClient } from '../src/client.js';
 import { binInquiryTool } from '../src/tools/binInquiry.js';
 
-function makeClient(
-  response: Awaited<ReturnType<IyzicoClient['binNumberRetrieve']>>,
-): { client: IyzicoClient; spy: ReturnType<typeof vi.fn> } {
+function makeClient(response: Awaited<ReturnType<IyzicoClient['binNumberRetrieve']>>): {
+  client: IyzicoClient;
+  spy: ReturnType<typeof vi.fn>;
+} {
   const spy = vi.fn().mockResolvedValue(response);
   return {
     spy,
@@ -82,8 +83,8 @@ describe('iyzico_bin_inquiry', () => {
   it('rejects invalid BIN format', async () => {
     const { client } = makeClient({ status: 'success', locale: 'tr', systemTime: 1 });
 
-    await expect(
-      binInquiryTool.handler({ binNumber: 'abcd' }, { client }),
-    ).rejects.toThrow(/6 to 8 digits/);
+    await expect(binInquiryTool.handler({ binNumber: 'abcd' }, { client })).rejects.toThrow(
+      /6 to 8 digits/,
+    );
   });
 });

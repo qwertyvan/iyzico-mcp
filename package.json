@@ -1,16 +1,12 @@
 {
   "name": "@qwertyvan/iyzico-mcp",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "MCP server for Iyzico (Turkish payment processor) — payments, refunds, subscriptions, BIN lookup.",
   "type": "module",
   "bin": {
     "iyzico-mcp": "bin/iyzico-mcp.js"
   },
-  "files": [
-    "bin",
-    "dist",
-    "README.md"
-  ],
+  "files": ["bin", "dist", "README.md"],
   "scripts": {
     "build": "tsc",
     "start": "node bin/iyzico-mcp.js",
@@ -19,7 +15,11 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
     "node": ">=20"

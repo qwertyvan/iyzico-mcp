@@ -12,7 +12,7 @@ async function main(): Promise<void> {
 
   const server = new McpServer({
     name: 'iyzico-mcp',
-    version: '0.0.1',
+    version: '0.1.0',
   });
 
   registerTools(server, client);

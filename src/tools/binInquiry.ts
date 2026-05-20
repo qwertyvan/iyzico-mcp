@@ -4,9 +4,7 @@ import { conversationIdSchema, localeSchema } from '../schemas.js';
 import type { ToolDef } from './types.js';
 
 const inputShape = {
-  binNumber: z
-    .string()
-    .regex(/^\d{6,8}$/, 'binNumber must be 6 to 8 digits'),
+  binNumber: z.string().regex(/^\d{6,8}$/, 'binNumber must be 6 to 8 digits'),
   locale: localeSchema.optional(),
   conversationId: conversationIdSchema,
 };

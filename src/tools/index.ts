@@ -2,10 +2,26 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { IyzicoApiError, type IyzicoClient } from '../client.js';
 import { logger } from '../logger.js';
 import { binInquiryTool } from './binInquiry.js';
+import { cancelPaymentTool } from './cancelPayment.js';
+import { cancelSubscriptionTool } from './cancelSubscription.js';
+import { createPaymentTool } from './createPayment.js';
+import { createSubscriptionTool } from './createSubscription.js';
+import { getInstallmentInfoTool } from './getInstallmentInfo.js';
+import { refundPaymentTool } from './refundPayment.js';
+import { retrievePaymentTool } from './retrievePayment.js';
 import type { ToolDef } from './types.js';
 
 // biome-ignore lint/suspicious/noExplicitAny: heterogeneous tool registry, each tool's shape is preserved at the leaf.
-const TOOLS: ReadonlyArray<ToolDef<any>> = [binInquiryTool];
+const TOOLS: ReadonlyArray<ToolDef<any>> = [
+  binInquiryTool,
+  getInstallmentInfoTool,
+  createPaymentTool,
+  retrievePaymentTool,
+  refundPaymentTool,
+  cancelPaymentTool,
+  createSubscriptionTool,
+  cancelSubscriptionTool,
+];
 
 export function registerTools(server: McpServer, client: IyzicoClient): void {
   for (const tool of TOOLS) {

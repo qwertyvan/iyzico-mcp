@@ -12,8 +12,5 @@ export interface ToolDef<TShape extends z.ZodRawShape, TOutput = unknown> {
   description: string;
   inputSchema: TShape;
   annotations?: ToolAnnotations;
-  handler: (
-    args: z.objectOutputType<TShape, z.ZodTypeAny>,
-    ctx: ToolContext,
-  ) => Promise<TOutput>;
+  handler: (args: z.objectOutputType<TShape, z.ZodTypeAny>, ctx: ToolContext) => Promise<TOutput>;
 }

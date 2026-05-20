@@ -22,9 +22,9 @@ describe('loadEnv', () => {
   });
 
   it('refuses prod URL without IYZICO_ALLOW_PROD=1', () => {
-    expect(() =>
-      loadEnv({ ...base, IYZICO_BASE_URL: 'https://api.iyzipay.com' }),
-    ).toThrow(/Refusing to start against production/);
+    expect(() => loadEnv({ ...base, IYZICO_BASE_URL: 'https://api.iyzipay.com' })).toThrow(
+      /Refusing to start against production/,
+    );
   });
 
   it('allows prod URL when IYZICO_ALLOW_PROD=1', () => {
