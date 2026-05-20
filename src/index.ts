@@ -1,22 +1,29 @@
 #!/usr/bin/env node
-import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { createClient } from './client.js';
+import { loadEnv } from './env.js';
+import { logger } from './logger.js';
+import { registerTools } from './tools/index.js';
 
 async function main(): Promise<void> {
-  const server = new Server(
-    {
-      name: 'iyzico-mcp',
-      version: '0.0.1',
-    },
-    {
-      capabilities: {
-        tools: {},
-      },
-    },
-  );
+  const env = loadEnv();
+  const client = createClient(env);
+
+  const server = new McpServer({
+    name: 'iyzico-mcp',
+    version: '0.0.1',
+  });
+
+  registerTools(server, client);
 
   const transport = new StdioServerTransport();
   await server.connect(transport);
+
+  logger.info('iyzico-mcp ready', {
+    baseUrl: env.baseUrl,
+    mode: env.isProd ? 'production' : 'sandbox',
+  });
 }
 
 main().catch((err) => {
