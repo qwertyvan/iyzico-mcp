@@ -17,11 +17,13 @@ import type {
   SubscriptionInitializeResponse,
 } from 'iyzipay';
 import type { Env } from './env.js';
+import { type IyzicoErrorHint, lookupErrorHint } from './errorCodes.js';
 
 export class IyzicoApiError extends Error {
   readonly errorCode: string | undefined;
   readonly errorGroup: string | undefined;
   readonly conversationId: string | undefined;
+  readonly hint: IyzicoErrorHint | undefined;
 
   constructor(params: {
     message: string;
@@ -34,6 +36,7 @@ export class IyzicoApiError extends Error {
     this.errorCode = params.errorCode;
     this.errorGroup = params.errorGroup;
     this.conversationId = params.conversationId;
+    this.hint = lookupErrorHint(params.errorCode);
   }
 }
 

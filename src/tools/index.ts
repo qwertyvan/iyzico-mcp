@@ -54,12 +54,19 @@ function toolError(toolName: string, err: unknown) {
       errorCode: err.errorCode,
       errorGroup: err.errorGroup,
     });
+    let text = `Iyzico API error (${err.errorCode ?? 'unknown'}): ${err.message}`;
+    if (err.hint) {
+      text += `\nHint: ${err.hint.meaning}`;
+      if (err.hint.remediation) {
+        text += `. ${err.hint.remediation}`;
+      }
+    }
     return {
       isError: true,
       content: [
         {
           type: 'text' as const,
-          text: `Iyzico API error (${err.errorCode ?? 'unknown'}): ${err.message}`,
+          text,
         },
       ],
     };

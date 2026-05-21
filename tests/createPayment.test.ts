@@ -154,11 +154,7 @@ describe('iyzico_create_payment', () => {
       currency: 'TRY',
       installment: 1,
       basketId: 'B-1',
-      binNumber: '552879',
       lastFourDigits: '0008',
-      cardType: 'CREDIT_CARD',
-      cardAssociation: 'MASTER_CARD',
-      cardFamily: 'Bonus',
       authCode: '123456',
       hostReference: 'host-ref',
       itemTransactions: [

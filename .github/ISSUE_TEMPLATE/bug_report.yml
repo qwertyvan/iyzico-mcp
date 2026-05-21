@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a bug in iyzico-mcp
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing — please **sanitize** any error output you paste below. Redact real `IYZICO_API_KEY`, `IYZICO_SECRET_KEY`, card numbers, and CVCs.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong?
+      description: A clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened?
+      description: Paste error text here. Redact secrets and card data first.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which MCP tool is involved?
+      options:
+        - iyzico_bin_inquiry
+        - iyzico_get_installment_info
+        - iyzico_create_payment
+        - iyzico_retrieve_payment
+        - iyzico_refund_payment
+        - iyzico_cancel_payment
+        - iyzico_create_subscription
+        - iyzico_cancel_subscription
+        - none / other / server startup
+    validations:
+      required: false
+
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js version
+      placeholder: "20.11.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "macOS 14.5 / Ubuntu 24.04 / Windows 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps to reproduce. Include the natural-language prompt or the JSON-RPC call if you have it.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm I have not included real API keys, secret keys, full card numbers, or CVCs in this report.
+          required: true

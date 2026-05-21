@@ -42,14 +42,9 @@ export const retrievePaymentTool: ToolDef<typeof inputShape> = {
       currency: response.currency,
       installment: response.installment,
       basketId: response.basketId,
-      binNumber: response.binNumber,
       lastFourDigits: response.lastFourDigits,
-      cardType: response.cardType,
-      cardAssociation: response.cardAssociation,
-      cardFamily: response.cardFamily,
       authCode: response.authCode,
       hostReference: response.hostReference,
-      phase: response.phase,
       itemTransactions:
         response.itemTransactions?.map((t) => ({
           itemId: t.itemId,

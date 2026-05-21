@@ -91,14 +91,9 @@ describe('iyzico_retrieve_payment', () => {
       currency: 'TRY',
       installment: 1,
       basketId: 'B-1',
-      binNumber: '554960',
       lastFourDigits: '0008',
-      cardType: 'CREDIT_CARD',
-      cardAssociation: 'MASTER_CARD',
-      cardFamily: 'Bonus',
       authCode: '123456',
       hostReference: 'HOST-REF',
-      phase: 'AUTH',
       itemTransactions: [
         {
           itemId: 'item-1',

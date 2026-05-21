@@ -1,8 +1,14 @@
 # iyzico-mcp
 
+[![CI](https://github.com/qwertyvan/iyzico-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/qwertyvan/iyzico-mcp/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@qwertyvan/iyzico-mcp.svg)](https://www.npmjs.com/package/@qwertyvan/iyzico-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 A Model Context Protocol (MCP) server for [Iyzico](https://www.iyzico.com), Turkey's payment processor. Lets Claude (or any MCP client) create payments, run refunds, query transactions, manage subscriptions, and inspect cards from natural language — without writing Iyzico API boilerplate.
 
 **Status:** v0.1 (8 tools, sandbox-tested).
+
+> **For ops, not checkout.** This MCP shines when you want Claude to *operate* an Iyzico account — refunds, lookups, subscription management, ad-hoc reporting. It does **not** replace an embedded SDK in your checkout page. Use it as a chat-driven cockpit; ship customer-facing charges through your app.
 
 ## Quickstart — Claude Code
 
@@ -99,6 +105,14 @@ npm run lint
 ```
 
 Testing strategy: **vitest** with a mocked `iyzipay` client — no live API calls in unit tests. A single optional integration test hits the Iyzico **sandbox** behind an env flag.
+
+## Documentation
+
+- [`examples/`](./examples/) — short transcripts showing Claude using each tool: investigate a failed payment, refund from chat, BIN + installment check, subscription lifecycle.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — setup, adding a new tool, PR process.
+- [`SECURITY.md`](./SECURITY.md) — vulnerability disclosure.
+- [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) — community expectations.
+- [`CHANGELOG.md`](./CHANGELOG.md) — release notes.
 
 ## Security notes
 

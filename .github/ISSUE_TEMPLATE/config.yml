@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Iyzico API / merchant account support
+    url: https://dev.iyzipay.com
+    about: For Iyzico API behavior, account issues, or merchant panel questions, contact Iyzico directly. Open an issue here only for bugs in the MCP wrapper.
